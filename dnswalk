@@ -147,8 +147,7 @@ sub getauthservers {
 sub getmaster {
     my ($zone)=$_[0];
     my ($res) = new Net::DNS::Resolver;
-    my ($packet) = new Net::DNS::Packet($zone, "SOA", "IN");
-    my ($soa_req) = $res->send($packet);
+    my ($soa_req) = $res->query($zone,"SOA");
     unless (defined($soa_req)) {
 	&printerr("FAIL", "Cannot get SOA record for $zone:". 
 	    $res->errorstring ."\n");
